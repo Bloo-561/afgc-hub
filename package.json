@@ -1,0 +1,48 @@
+{
+  "name": "afgc-electron",
+  "version": "2.0.0",
+  "description": "AFGC Hub: fighting game tournament results, world rankings, pro-tour circuits and graphics from start.gg",
+  "main": "dist/main/index.js",
+  "author": "AFGC News",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "npm run build:main && concurrently -k -n ui,app -c magenta,cyan \"vite\" \"wait-on tcp:127.0.0.1:5173 && electron . --dev\"",
+    "build": "npm run build:main && npm run build:renderer",
+    "build:main": "node -e \"require('fs').rmSync('dist/main',{recursive:true,force:true})\" && tsc -p tsconfig.main.json",
+    "build:renderer": "vite build",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.main.json --noEmit",
+    "test": "npm run build:main && node tests/run.js",
+    "dist": "npm run build && electron-builder --win portable nsis",
+    "dist:portable": "npm run build && electron-builder --win portable",
+    "dist:nsis": "npm run build && electron-builder --win nsis",
+    "exe": "npm run build && node scripts/make-portable.js",
+    "rebuild": "electron-rebuild -f -w sqlite3",
+    "rankings:export": "node scripts/export-rankings.js"
+  },
+  "dependencies": {
+    "@mantine/core": "^7.5.0",
+    "@mantine/hooks": "^7.5.0",
+    "@mantine/notifications": "^7.5.0",
+    "@tabler/icons-react": "^2.47.0",
+    "axios": "^1.19.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "sqlite3": "^6.0.1"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.0",
+    "@types/node": "^20.10.0",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@types/sqlite3": "^3.1.11",
+    "@vitejs/plugin-react": "^4.2.0",
+    "concurrently": "^10.0.4",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.13.3",
+    "typescript": "^5.3.0",
+    "vite": "^5.0.0",
+    "wait-on": "^9.1.0"
+  }
+}

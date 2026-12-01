@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+release/
+out/
+
+# Database
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Cache
+.cache/
+*.log
+
+# Reports from npm run rankings:export
+exports/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Environment
+.env
+.env.local
+
+# Worktree helper links
+/node_modules
+
+# Left over from installing an update
+/_old_version/
+
+# The built app and its portable data folder
+/AFGC Hub/
+/AFGC Hub.lnk
+/AFGC-Data/
+/build-log.txt
+
+# Scratch
+scripts/_to_delete/
+build-log.txt
+Graphics Assets/

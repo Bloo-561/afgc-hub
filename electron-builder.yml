@@ -1,0 +1,36 @@
+# electron-builder settings (npm run dist / dist:portable / dist:nsis).
+# The app always keeps its data in %APPDATA%\afgc-electron, so renaming the
+# product here never moves or hides your database.
+appId: com.afgc.helper
+productName: AFGC Hub
+copyright: © 2026 AFGC
+directories:
+  output: release
+  buildResources: resources
+files:
+  - dist/**/*
+  - resources/icons/**
+  - resources/flags/**
+  - '!dist/renderer/**/*.map'
+  - '!dist/main/**/*.map'
+# The qualification simulation runs on a worker thread, which loads its files from disk.
+asarUnpack:
+  - dist/main/services/qualification-worker.js
+  - dist/main/services/qualification-sim.js
+npmRebuild: false
+buildDependenciesFromSource: false
+win:
+  # Skips the code-signing tool download, which fails on Windows without
+  # Developer Mode ("A required privilege is not held by the client").
+  signAndEditExecutable: false
+  target:
+    - target: portable
+      arch:
+        - x64
+  icon: resources/icons/icon.ico
+portable:
+  artifactName: AFGC-Hub-Portable.exe
+nsis:
+  artifactName: AFGC-Hub-Setup.exe
+  oneClick: false
+  allowToChangeInstallationDirectory: true

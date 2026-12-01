@@ -1,0 +1,4 @@
+{
+  "comment": "Content Security Policy added to the built index.html (see vite.config.ts). The UI talks to start.gg only through the main process, so it needs no network access of its own; images (logos, character art) may come from any https host.",
+  "policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https: file:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+}

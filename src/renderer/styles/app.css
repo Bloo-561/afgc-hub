@@ -1,0 +1,521 @@
+/* src/renderer/styles/app.css */
+
+:root {
+  --afgc-night: #13122a;
+  --afgc-chrome: #0f0e23;
+  --afgc-panel: #1c1b38;
+  --afgc-raised: #26244b;
+  --afgc-line: #2c2a55;
+  --afgc-line-soft: #222046;
+  --afgc-text: #ecebff;
+  --afgc-dim: #9c9ac6;
+  --afgc-faint: #6f6c9e;
+  --afgc-burst: #ff4f79;
+  --afgc-azure: #4aa8ff;
+  --afgc-gold: #f2c14e;
+  --afgc-silver: #c9d1e6;
+  --afgc-bronze: #d9925b;
+  --afgc-mint: #3ccb8f;
+  --afgc-display: Bahnschrift, 'DejaVu Sans Condensed', 'Arial Narrow', 'Segoe UI', sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+/* Keep room for the scrollbar on every page so the layout never shifts
+   between pages that scroll and pages that don't. */
+html {
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background: var(--afgc-night);
+  color: var(--afgc-text);
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(255, 79, 121, 0.45);
+  color: #fff;
+}
+
+/* Scrollbars that belong to the theme */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2c2a55;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3d3a72;
+  background-clip: padding-box;
+  border: 2px solid transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--afgc-burst);
+  outline-offset: 2px;
+}
+
+/* ── Type helpers ── */
+.display {
+  font-family: var(--afgc-display);
+  font-stretch: 87%;
+  letter-spacing: 0.005em;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.dim {
+  color: var(--afgc-dim);
+}
+.faint {
+  color: var(--afgc-faint);
+}
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── App chrome ── */
+.app-nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--afgc-dim);
+  font-family: var(--afgc-display);
+  font-stretch: 90%;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+}
+.app-nav-link:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--afgc-text);
+}
+.app-nav-link[data-active='true'] {
+  background: rgba(255, 79, 121, 0.12);
+  color: #fff;
+}
+.app-nav-link[data-active='true']::before {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--afgc-burst);
+}
+.app-nav-badge {
+  margin-left: auto;
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 10px;
+  background: var(--afgc-burst);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+  font-family: var(--afgc-display);
+}
+
+.brand-mark {
+  font-family: var(--afgc-display);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  font-style: italic;
+}
+.brand-mark span:first-child {
+  color: var(--afgc-burst);
+}
+.brand-mark span:last-child {
+  color: var(--afgc-azure);
+}
+
+/* ── Panels: hierarchy through edges, not shadows ── */
+.panel {
+  background: var(--afgc-panel);
+  border: 1px solid var(--afgc-line-soft);
+  border-radius: 8px;
+}
+.panel-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 10px;
+}
+.panel-title {
+  font-family: var(--afgc-display);
+  font-stretch: 90%;
+  font-weight: 600;
+  font-size: 16px;
+  margin: 0;
+}
+.panel-body {
+  padding: 0 16px 16px;
+}
+.panel[data-tone='action'] {
+  border-left: 3px solid var(--afgc-burst);
+}
+.panel[data-tone='info'] {
+  border-left: 3px solid var(--afgc-azure);
+}
+
+.row-button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
+.row-button:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* ── HUD: rank numerals ── */
+.rank-num {
+  font-family: var(--afgc-display);
+  font-stretch: 75%;
+  font-weight: 700;
+  font-style: italic;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--afgc-dim);
+}
+.rank-num[data-medal='1'] {
+  color: var(--afgc-gold);
+}
+.rank-num[data-medal='2'] {
+  color: var(--afgc-silver);
+}
+.rank-num[data-medal='3'] {
+  color: var(--afgc-bronze);
+}
+
+/* ── HUD: health-bar gauge ── */
+.hp-bar {
+  position: relative;
+  height: 10px;
+  background: #0d0c20;
+  border: 1px solid #2c2a55;
+  transform: skewX(-18deg);
+  overflow: hidden;
+}
+.hp-bar > .hp-fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: linear-gradient(90deg, #f2c14e 0%, #ff4f79 100%);
+}
+.hp-bar[data-tone='azure'] > .hp-fill {
+  background: var(--afgc-azure);
+}
+.hp-bar[data-tone='burst'] > .hp-fill {
+  background: var(--afgc-burst);
+}
+.hp-bar > .hp-uncertainty {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.28) 0 2px, transparent 2px 5px);
+}
+
+/* ── Rankings table ── */
+.rank-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.rank-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--afgc-night);
+  color: var(--afgc-faint);
+  font-weight: 500;
+  font-size: 12px;
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--afgc-line);
+  white-space: nowrap;
+}
+.rank-table th.num-col,
+.rank-table td.num-col {
+  text-align: right;
+}
+.rank-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--afgc-line-soft);
+  vertical-align: middle;
+}
+.rank-table tbody tr {
+  cursor: pointer;
+}
+.rank-table tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.03);
+}
+.rank-table tbody tr[data-selected='true'] td {
+  background: rgba(255, 79, 121, 0.08);
+}
+.rank-table tbody tr[data-top='true'] td {
+  padding-top: 11px;
+  padding-bottom: 11px;
+}
+
+.player-tag {
+  font-family: var(--afgc-display);
+  font-stretch: 90%;
+  font-weight: 600;
+  font-size: 15px;
+}
+.player-prefix {
+  color: var(--afgc-faint);
+  font-weight: 500;
+}
+
+/* ── Country / region chips ── */
+.country-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 3px;
+  font-family: var(--afgc-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  background: #26244b;
+  color: #c9c7ee;
+  border: 1px solid #34325f;
+}
+.country-chip[data-inferred='true'] {
+  background: transparent;
+  border-style: dashed;
+  color: var(--afgc-faint);
+}
+
+/* ── VS split (head-to-head) ── */
+.vs-split {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: stretch;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--afgc-line);
+}
+.vs-side {
+  padding: 14px 16px;
+}
+.vs-side.p1 {
+  background: linear-gradient(90deg, rgba(255, 79, 121, 0.22), rgba(255, 79, 121, 0.04));
+}
+.vs-side.p2 {
+  background: linear-gradient(270deg, rgba(74, 168, 255, 0.22), rgba(74, 168, 255, 0.04));
+  text-align: right;
+}
+.vs-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  background: #0d0c20;
+  font-family: var(--afgc-display);
+  font-stretch: 75%;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 22px;
+  color: #fff;
+}
+
+/* ── Live dot ── */
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--afgc-burst);
+  box-shadow: 0 0 0 0 rgba(255, 79, 121, 0.6);
+  animation: live-pulse 1.8s infinite;
+}
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 79, 121, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(255, 79, 121, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 79, 121, 0);
+  }
+}
+
+/* ── Calendar ── */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.cal-day {
+  min-height: 64px;
+  padding: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid transparent;
+  font-size: 12px;
+  overflow: hidden;
+}
+.cal-day[data-today='true'] {
+  border-color: var(--afgc-burst);
+}
+.cal-day[data-outside='true'] {
+  opacity: 0.35;
+}
+.cal-event {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  padding: 1px 5px;
+  border: 0;
+  border-radius: 3px;
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(74, 168, 255, 0.16);
+  color: #cce6ff;
+}
+.cal-event[data-status='live'] {
+  background: rgba(255, 79, 121, 0.2);
+  color: #ffd0dc;
+}
+.cal-event[data-status='complete'] {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--afgc-dim);
+}
+
+/* Disabled buttons keep an outline. Mantine paints them in the panel colour,
+   which made them vanish on panels. */
+.mantine-Button-root:disabled:not([data-loading]) {
+  background: transparent;
+  border-color: var(--afgc-line);
+  color: var(--afgc-faint);
+}
+
+/* ── Legacy screens (Circuits, Top 8) ──
+   These screens use inline styles; the rules below give them the states
+   inline styles can't express (hover, focus, disabled) and the app's type. */
+.legacy-skin {
+  font-family: var(--mantine-font-family);
+  color: var(--afgc-text);
+}
+.legacy-skin input,
+.legacy-skin select,
+.legacy-skin textarea,
+.legacy-skin button {
+  font-family: inherit;
+}
+.legacy-skin h2,
+.legacy-skin h3,
+.legacy-skin h4 {
+  font-family: var(--afgc-display);
+  font-stretch: 90%;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+.legacy-skin button {
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease, filter 120ms ease;
+}
+.legacy-skin button:not(:disabled):not([class*='mantine-']):hover {
+  filter: brightness(1.18);
+}
+.legacy-skin button:disabled {
+  cursor: default !important;
+}
+.legacy-skin .legacy-icon-btn:not(:disabled):hover {
+  background-color: rgba(255, 255, 255, 0.07) !important;
+  color: var(--afgc-text) !important;
+  filter: none;
+}
+.legacy-skin .legacy-icon-btn[data-danger]:not(:disabled):hover {
+  background-color: rgba(255, 107, 107, 0.12) !important;
+  color: #ff6b6b !important;
+}
+.legacy-skin .legacy-row:hover > td,
+.legacy-skin div.legacy-row:hover {
+  background-color: rgba(255, 255, 255, 0.03);
+}
+.legacy-skin input:not([type='checkbox']):not([type='radio']):focus,
+.legacy-skin select:focus,
+.legacy-skin textarea:focus {
+  border-color: var(--afgc-burst) !important;
+}
+.legacy-skin input,
+.legacy-skin select {
+  color-scheme: dark;
+}
+.legacy-skin option {
+  background: var(--afgc-panel);
+  color: var(--afgc-text);
+}
+.legacy-skin ::placeholder {
+  color: var(--afgc-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Graphics pages: the settings column and the preview column each scroll on their own,
+   both held under the top bar, so you can scroll settings while the preview stays put (and back). */
+.split-col {
+  position: sticky;
+  top: 70px;
+  max-height: calc(100vh - 82px);
+  overflow-y: auto;
+  padding-right: 6px;
+  scrollbar-gutter: stable;
+}
+.split-col::-webkit-scrollbar { width: 8px; }
+.split-col::-webkit-scrollbar-thumb { background: var(--afgc-line-soft); border-radius: 4px; }
+.split-col::-webkit-scrollbar-track { background: transparent; }
